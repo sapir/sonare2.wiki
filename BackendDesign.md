@@ -26,6 +26,11 @@ The backend must be able to prioritize the various queries it will perform. For
 example, analysis required for an index should be performed later than
 disassembly for the currently displayed function.
 
+The analysis results themselves don't have to be saved to a file as long as
+they can be regenerated deterministically, but indices should be saved for
+loading speed. Of course, all user input must be saved, too, and it should be
+easily importable/exportable.
+
 
 ## arch - Architecture Support
 
