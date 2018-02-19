@@ -31,6 +31,11 @@ they can be regenerated deterministically, but indices should be saved for
 loading speed. Of course, all user input must be saved, too, and it should be
 easily importable/exportable.
 
+A log should be kept of all user interaction; all user changes should be
+undoable. Timestamps should be kept so changelog can be reviewed by the user.
+Also, the user should be able to add arbitrary log messages. This allows both
+documentation, and chat or other communication between users.
+
 
 ## Query interface
 
