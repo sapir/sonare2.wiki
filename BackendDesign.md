@@ -44,6 +44,12 @@ interaction? or should the interface be IPC/RPC only? in the first case, the
 HTTP server is part of the frontend; in the second case, it's part of the
 backend.
 
+Query results will be represented as JSON (or equivalent objects). This is
+flexible (arch analysis can add extra arch-specific values) and easy to
+transfer over HTTP to a Javascript frontend. Despite the flexibility, some
+result attributes will be required to exist and/or be in a particular format.
+TODO: Such a format should be documented here, for each query type.
+
 
 ## arch - Architecture Support
 
