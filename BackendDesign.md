@@ -1,0 +1,27 @@
+# Backend Design
+
+## Requirements
+
+The backend is responsible for giving the frontend answers all kinds of queries
+about the analyzed file. For example, "what byte is at offset 6?" and "what is
+the value of the 2nd operand of the disassembly line at offset 5?".
+
+Some results are dependent on one another. The previous example may apply here,
+too.
+
+In some cases, the results must be indexed so that we can, for example, search
+for all references to a certain address, by looking up the answers to "what
+addresses does this disassembly line reference?".
+
+In addition, the user must be able (via the frontend) to change the inputs
+(load additional files into memory, or modify file bytes) or manually override
+certain results. Once this happens, all dependent results (and indices) must be
+recalculated automatically. To facilitate this, we need some mechanism to
+detect what query results will be affected by an override.
+
+The frontend needs to be able to subscribe to changes to given results, so that
+they can be updated live.
+
+The backend must be able to prioritize the various queries it will perform. For
+example, analysis required for an index should be performed later than
+disassembly for the currently displayed function.
