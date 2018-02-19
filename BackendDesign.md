@@ -32,6 +32,14 @@ loading speed. Of course, all user input must be saved, too, and it should be
 easily importable/exportable.
 
 
+## Query interface
+
+TODO: do we want to require a direct [Python] interface to all frontend-backend
+interaction? or should the interface be IPC/RPC only? in the first case, the
+HTTP server is part of the frontend; in the second case, it's part of the
+backend.
+
+
 ## arch - Architecture Support
 
 An "arch" is responsible for disassembly, and for performing arch-specific
