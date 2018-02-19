@@ -20,7 +20,8 @@ recalculated automatically. To facilitate this, we need some mechanism to
 detect what query results will be affected by an override.
 
 The frontend needs to be able to subscribe to changes to given results, so that
-they can be updated live.
+they can be updated live. This is a bit like query results subscribing to their
+dependencies.
 
 The backend must be able to prioritize the various queries it will perform. For
 example, analysis required for an index should be performed later than
@@ -42,7 +43,8 @@ documentation, and chat or other communication between users.
 TODO: do we want to require a direct [Python] interface to all frontend-backend
 interaction? or should the interface be IPC/RPC only? in the first case, the
 HTTP server is part of the frontend; in the second case, it's part of the
-backend.
+backend. Query results need to call one another so probably the first option is
+correct.
 
 Query results will be represented as JSON (or equivalent objects). This is
 flexible (arch analysis can add extra arch-specific values) and easy to
