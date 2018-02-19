@@ -25,3 +25,14 @@ they can be updated live.
 The backend must be able to prioritize the various queries it will perform. For
 example, analysis required for an index should be performed later than
 disassembly for the currently displayed function.
+
+
+## arch - Architecture Support
+
+An "arch" is responsible for disassembly, and for performing arch-specific
+analysis.
+
+In the future, it should also convert the disassembly to a common IR so that we
+can have generic analysis. Also, a common IR could be generically translated to
+a user-readable representation (Python? :) to help the user with opcodes they
+don't understand.
