@@ -2,12 +2,22 @@
 
 ## Requirements
 
-The backend is responsible for giving the frontend answers all kinds of queries
-about the analyzed file. For example, "what byte is at offset 6?" and "what is
-the value of the 2nd operand of the disassembly line at offset 5?".
+Ideally, the backend is responsible for giving the frontend answers all kinds
+of queries about the analyzed file. For example, "what byte is at offset 6?"
+and "what is the value of the 2nd operand of the disassembly line at offset
+5?". And some results are dependent on one another. The previous example may
+apply here, too.
 
-Some results are dependent on one another. The previous example may apply here,
-too.
+Unfortunately, much analysis is hard to describe without state and side
+effects. For example, operand query from the previous example obviously depends
+on the relevant opcode being disassembled as code, not as data. The reason for
+the decision to treat it as code may be due to the operands in a call opcode
+elsewhere, which again may be disassembled as code for a similar reason, and
+such logic may be circular.
+
+So the backend is not just responsible for performing "pure" queries, it's also
+responsible for performing various kinds of stateful analysis, and the queries
+are performed over the analysis results.
 
 In some cases, the results must be indexed so that we can, for example, search
 for all references to a certain address, by looking up the answers to "what
@@ -17,25 +27,26 @@ In addition, the user must be able (via the frontend) to change the inputs
 (load additional files into memory, or modify file bytes) or manually override
 certain results. Once this happens, all dependent results (and indices) must be
 recalculated automatically. To facilitate this, we need some mechanism to
-detect what query results will be affected by an override.
+detect what analysis would be affected by an override.
 
 The frontend needs to be able to subscribe to changes to given results, so that
-they can be updated live. This is a bit like query results subscribing to their
-dependencies.
+they can be updated live. This is a bit similar to the dependency calculation
+required for analysis.
 
-The backend must be able to prioritize the various queries it will perform. For
+The backend must be able to prioritize the analysis it will perform. For
 example, analysis required for an index should be performed later than
 disassembly for the currently displayed function.
 
-The analysis results themselves don't have to be saved to a file as long as
-they can be regenerated deterministically, but indices should be saved for
-loading speed. Of course, all user input must be saved, too, and it should be
-easily importable/exportable.
+Because the analysis is stateful, the state must be saved to a file. Anything
+that we can regenerate deterministically doesn't have to be saved. Of course,
+all user input must be saved, too, and it should be easily
+importable/exportable.
 
-A log should be kept of all user interaction; all user changes should be
-undoable. Timestamps should be kept so changelog can be reviewed by the user.
-Also, the user should be able to add arbitrary log messages. This allows both
-documentation, and chat or other communication between users.
+A log should be kept of all user interaction; all user changes and all analysis
+changes should be undoable. Timestamps should be kept so the changelog can be
+reviewed by the user. Also, the user should be able to add arbitrary log
+messages. This allows both documentation, and chat or other communication
+between users.
 
 
 ## Query interface
